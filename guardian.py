@@ -1,11 +1,3 @@
-#!/usr/bin/env python3
-"""guardian.py - Automation Network Guardian (PIE 1315 Final Project)
-
-Part 1 WATCH (Minggu 14): cek GS-01..GS-04 ke 7 perangkat sekaligus (thread), tulis CSV.
-(Part 2 HEAL ditambahkan di Minggu 15.)
-
-Jalankan dari folder project:  python3 guardian.py   (berhenti: Ctrl+C)
-"""
 import csv
 import ipaddress
 import os
