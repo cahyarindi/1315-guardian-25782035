@@ -12,7 +12,7 @@ from netmiko import ConnectHandler
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 INVENTORY = "inventory.yaml"
 POLICY_FILE = "desired_state.yaml"
-WORKERS = None                    # None = 1 thread per perangkat (paralel); 1 = serial (logbook no 1)
+WORKERS = None                    
 
 CSV_COLUMNS = ["timestamp", "cycle", "device", "code", "item",
                "expected", "actual", "status", "action"]
@@ -133,7 +133,7 @@ def check_loopback(output, lb):
     if f"interface {lb['name']}".lower() not in [l.lower() for l in lines]:
         return result("GS-03", lb["name"], expected, "missing", False)
     problems = []
-    if "shutdown" in lines:                       # baris persis 'shutdown' (bukan 'no shutdown')
+    if "shutdown" in lines:                       
         problems.append("shutdown")
     ip_line = next((l for l in lines if l.startswith("ip address ")), None)
     want_ip = f"ip address {lb['ip']} {lb['mask']}"
