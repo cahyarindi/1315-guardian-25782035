@@ -1,0 +1,38 @@
+all:
+  vars:
+    ansible_connection: ansible.netcommon.network_cli
+    ansible_network_os: cisco.ios.ios
+    ansible_user: rindi
+    ansible_password: python
+    ansible_become: yes
+    ansible_become_method: enable
+    ansible_become_password: python
+  children:
+    routers:
+      hosts:
+        R1:
+          ansible_host: 10.0.137.235
+    switches:
+      hosts:
+        Switch:
+          ansible_host: 10.0.137.123
+        S1:
+          ansible_host: 10.0.137.75
+          ansible_password: tri
+          ansible_become_password: tri
+        S2:
+          ansible_host: 10.0.137.26
+          ansible_password: tri
+          ansible_become_password: tri
+        S3:
+          ansible_host: 10.0.137.219
+          ansible_password: tri
+          ansible_become_password: tri
+        S4:
+          ansible_host: 10.0.137.122
+          ansible_password: tri
+          ansible_become_password: tri
+        S5:
+          ansible_host: 10.0.137.74
+          ansible_password: tri
+          ansible_become_password: tri
